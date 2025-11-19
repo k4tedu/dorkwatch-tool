@@ -58,7 +58,7 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           1. Inisialisasi Domain Target
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
+        <p class="text-sm text-slate-400 text-left">
           Masukkan satu domain target sebagai titik focused crawling untuk
           mengekspos dokumen Google Docs/Drive publik yang sensitif.
         </p>
@@ -88,10 +88,11 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           2. Eksekusi Query Dork
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
-          Tool menjalankan serangkaian query Google dork yang telah ditetapkan
-          di dalam kode, berdasarkan referensi dari Google Hacking Database
-          (GHDB) untuk memancing dokumen tersembunyi.
+        <p class="text-sm text-slate-400 text-left">
+          DorkWatch menjalankan query Google dork yang telah diintegrasikan di
+          dalam logika aplikasi, berdasarkan referensi dari Google Hacking
+          Database untuk mengidentifikasi indeks dokumen atau direktori
+          tersembunyi yang terekspos ke publik
         </p>
       </div>
 
@@ -119,11 +120,11 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           3. Pengambilan Hasil
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
-          Tool menggunakan Search API untuk mengambil daftar URL target yang
-          terkait. Hanya hasil yang mengandung tautan ke dokumen/drive Google
-          yang dianalisis lebih lanjut. Ini adalah fase 'seed gathering' sebelum
-          crawling dimulai.
+        <p class="text-sm text-slate-400 text-left">
+          DorkWatch menggunakan Search API untuk mengambil daftar URL target
+          yang terkait. Hanya hasil yang mengandung tautan ke dokumen/drive
+          Google yang dianalisis lebih lanjut. Ini adalah fase 'seed gathering'
+          sebelum crawling dimulai.
         </p>
       </div>
 
@@ -151,7 +152,7 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           4. Focused Crawling
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
+        <p class="text-sm text-slate-400 text-left">
           Sistem mengunjungi setiap daftar URL terkait yang sudah diambil pada
           alur sebelumnya secara mendalam, menembus konten statis (PDF/HTML)
           untuk mencari link-link Docs/Drive yang tidak terlihat di hasil
@@ -181,7 +182,7 @@
           </svg>
         </div>
         <h3 class="text-lg font-semibold text-white mb-2">5. Ekstraksi Link</h3>
-        <p class="text-sm text-slate-400 text-justify">
+        <p class="text-sm text-slate-400 text-left">
           Dari setiap URL hasil pencarian, tool mengekstrak tautan Google
           Docs/Drive menggunakan parsing HTML atau PDF. Ini dilakukan dengan
           teknik crawling terbatas (focused) hanya pada halaman yang relevan.
@@ -212,9 +213,9 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           6. Analisis Risiko
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
+        <p class="text-sm text-slate-400 text-left">
           Deteksi otomatis status akses (Publik/Privat) dan menilai tingkat
-          risiko kebocoran data sensitif berdasarkan isi kata kunci sensitif
+          resiko kebocoran data sensitif berdasarkan isi kata kunci sensitif
           (password, confidential, dll).
         </p>
       </div>
@@ -243,7 +244,7 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           7. Deduplikasi dan Dokumentasi
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
+        <p class="text-sm text-slate-400 text-left">
           Tool menghapus tautan duplikat berdasarkan ID dokumen, dan pembuatan
           laporan profesional (TXT/CSV) yang siap untuk diunduh dan dilaporkan.
           Log deduplikasi juga disimpan untuk keperluan audit dan transparansi.
@@ -274,7 +275,7 @@
         <h3 class="text-lg font-semibold text-white mb-2">
           8. Validasi Manual
         </h3>
-        <p class="text-sm text-slate-400 text-justify">
+        <p class="text-sm text-slate-400 text-left">
           Pemeriksaan manual oleh user ini dilakukan secara lebih menyeluruh dan
           detail, untuk memastikan apakah benar ada data sensitif di dalam
           dokumen Google Spreadsheet atau Google Drive tersebut.
@@ -293,7 +294,7 @@
       Dorking khusus Google Docs/Drive Publik
     </h2>
     <p class="text-center text-slate-400 mb-8">
-      Masukkan domain untuk memindai risiko eksposur Google Docs/Drive publik.
+      Masukkan domain untuk memindai resiko eksposur Google Docs/Drive publik.
     </p>
 
     <form id="audit-form">
