@@ -1,0 +1,539 @@
+{% extends "_layout.html" %} {% block content %}
+
+<!-- Hero Section -->
+<section class="text-center">
+  <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">
+    Advanced Focused Crawling Engine with
+    <span
+      class="block bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500"
+      >🔍 DorkWatch</span
+    >
+  </h1>
+  <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+    - DorkWatch membantu mengungkap risiko tersembunyi di dokumen publik lewat
+    <i><b>Google Dorking</b></i> pintar dan analisis eksposur otomatis, cepat,
+    dan etis -
+  </p>
+  <a
+    href="#advanced-search-section"
+    class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-lg text-lg hover:opacity-90 transition duration-300 transform hover:scale-105 shadow-xl"
+  >
+    Dorking Sekarang!
+  </a>
+</section>
+
+<!-- Section Fitur -->
+<section class="mt-28">
+  <div class="text-center mb-16">
+    <h2 class="text-3xl font-bold text-white">Alur kerja DorkWatch</h2>
+    <p class="text-md text-slate-400 mt-2">
+      8 Tahapan Tool DorkWatch dengan metode Focused Crawling untuk hasil audit
+      yang maksimal dan terarah.
+    </p>
+  </div>
+
+  <div class="space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          1. Inisialisasi Domain Target
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Masukkan satu domain target sebagai titik focused crawling untuk
+          mengekspos dokumen Google Docs/Drive publik yang sensitif.
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          2. Eksekusi Query Dork
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Tool menjalankan serangkaian query Google dork yang telah ditetapkan
+          di dalam kode, berdasarkan referensi dari Google Hacking Database
+          (GHDB) untuk memancing dokumen tersembunyi.
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          3. Pengambilan Hasil
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Tool menggunakan Search API untuk mengambil daftar URL target yang
+          terkait. Hanya hasil yang mengandung tautan ke dokumen/drive Google
+          yang dianalisis lebih lanjut. Ini adalah fase 'seed gathering' sebelum
+          crawling dimulai.
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          4. Focused Crawling
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Sistem mengunjungi setiap daftar URL terkait yang sudah diambil pada
+          alur sebelumnya secara mendalam, menembus konten statis (PDF/HTML)
+          untuk mencari link-link Docs/Drive yang tidak terlihat di hasil
+          pencarian biasa.
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">5. Ekstraksi Link</h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Dari setiap URL hasil pencarian, tool mengekstrak tautan Google
+          Docs/Drive menggunakan parsing HTML atau PDF. Ini dilakukan dengan
+          teknik crawling terbatas (focused) hanya pada halaman yang relevan.
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          6. Analisis Risiko
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Deteksi otomatis status akses (Publik/Privat) dan menilai tingkat
+          risiko kebocoran data sensitif berdasarkan isi kata kunci sensitif
+          (password, confidential, dll).
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          7. Deduplikasi dan Dokumentasi
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Tool menghapus tautan duplikat berdasarkan ID dokumen, dan pembuatan
+          laporan profesional (TXT/CSV) yang siap untuk diunduh dan dilaporkan.
+          Log deduplikasi juga disimpan untuk keperluan audit dan transparansi.
+        </p>
+      </div>
+
+      <div
+        class="feature-card bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 transition duration-300 h-full hover:-translate-y-2"
+      >
+        <div
+          class="bg-cyan-500/10 text-cyan-400 rounded-full w-12 h-12 flex items-center justify-center mb-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">
+          8. Validasi Manual
+        </h3>
+        <p class="text-sm text-slate-400 text-justify">
+          Pemeriksaan manual oleh user ini dilakukan secara lebih menyeluruh dan
+          detail, untuk memastikan apakah benar ada data sensitif di dalam
+          dokumen Google Spreadsheet atau Google Drive tersebut.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Advanced Search Form -->
+<section class="mt-24" id="advanced-search-section">
+  <div
+    class="max-w-7xl mx-auto bg-slate-800 p-8 md:p-12 rounded-2xl shadow-lg border border-slate-700"
+  >
+    <h2 class="text-3xl font-bold text-white text-center mb-4">
+      Dorking khusus Google Docs/Drive Publik
+    </h2>
+    <p class="text-center text-slate-400 mb-8">
+      Masukkan domain untuk memindai risiko eksposur Google Docs/Drive publik.
+    </p>
+
+    <form id="audit-form">
+      <div
+        class="flex flex-col lg:flex-row gap-4 justify-center items-stretch lg:items-center"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto"
+        >
+          <label
+            for="limit-input"
+            class="text-sm font-bold text-slate-400 sm:whitespace-nowrap"
+          >
+            Ingin Hasil Dorking Berapa (Default 10):
+          </label>
+          <input
+            type="number"
+            id="limit-input"
+            value="10"
+            min="1"
+            max="50"
+            class="w-full sm:w-20 px-3 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 text-center"
+            title="Jumlah hasil pencarian"
+          />
+        </div>
+
+        <div class="relative w-full lg:w-80">
+          <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-slate-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+              />
+            </svg>
+          </div>
+          <input
+            type="text"
+            name="domain"
+            id="domain-input"
+            placeholder="nasa.gov"
+            required
+            class="w-full pl-10 pr-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full lg:w-auto px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition duration-300 shadow-lg flex items-center justify-center gap-2"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          Search
+        </button>
+      </div>
+    </form>
+
+    <div class="mt-10">
+      <div id="loading-spinner" class="hidden text-center py-8">
+        <svg
+          class="animate-spin h-12 w-12 text-cyan-400 mx-auto"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+        <p class="text-slate-300 mt-4 text-lg">
+          Menjalankan audit pada
+          <span id="loading-domain" class="font-bold text-cyan-400"></span>...
+        </p>
+        <p class="text-slate-400 text-sm mt-2">
+          Ini mungkin akan memakan waktu beberapa saat.
+        </p>
+        <div
+          class="w-full max-w-md mx-auto bg-slate-700 rounded-full h-2.5 mt-6"
+        >
+          <div
+            id="progress-bar"
+            class="bg-cyan-400 h-2.5 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+        <p id="progress-text" class="text-cyan-400 text-sm mt-3">0%</p>
+      </div>
+
+      <div id="results-container" class="hidden">
+        <div
+          class="flex flex-col md:flex-row md:justify-between md:items-center mb-6 border-b border-slate-700 pb-4"
+        >
+          <h3 class="text-2xl font-bold text-white text-center md:text-left">
+            ✅ Hasil Dorking dengan Metode Focused Crawling
+          </h3>
+
+          <div
+            class="flex flex-col sm:flex-row gap-4 mt-4 md:mt-0 justify-center w-full md:w-auto"
+          >
+            <button
+              id="download-txt"
+              disabled
+              class="w-full sm:w-auto flex-1 px-6 py-2 text-sm bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition duration-300 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                />
+              </svg>
+              Download .TXT
+            </button>
+
+            <button
+              id="download-csv"
+              disabled
+              class="w-full sm:w-auto flex-1 px-6 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition duration-300 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                />
+              </svg>
+              Download .CSV
+            </button>
+
+            <button
+              id="download-log"
+              disabled
+              class="w-full sm:w-auto flex-1 px-4 py-2 text-sm bg-slate-600 hover:bg-slate-500 text-white font-bold rounded-lg transition duration-300 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              title="Download Log Deduplikasi"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+              Log Duster
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="error-message"
+          class="hidden p-4 mb-4 bg-red-900 border border-red-700 text-red-200 rounded-lg"
+        ></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
+          <div id="col-left" class="space-y-4"></div>
+
+          <div id="col-right" class="space-y-4"></div>
+        </div>
+
+        <div id="no-results-placeholder" class="hidden text-center w-full">
+          <p class="text-slate-300 bg-slate-700 p-4 rounded-lg inline-block">
+            Tidak ditemukan Google Docs/Drive publik yang terindeks pada domain
+            ini.
+          </p>
+        </div>
+
+        <div
+          id="action-buttons-wrapper"
+          class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <button
+            id="load-more-button"
+            class="hidden px-6 py-2 text-base bg-cyan-600 hover:bg-cyan-500 text-white font-medium rounded-lg transition duration-300 shadow-lg"
+          >
+            Load more...
+          </button>
+
+          <button
+            id="reset-audit-button"
+            class="px-8 py-3 text-lg bg-slate-600 hover:bg-slate-500 text-white font-medium rounded-lg transition duration-300 shadow-lg"
+          >
+            Dorking Lagi! 🔁
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/audit.js') }}"></script>
+{% endblock %}

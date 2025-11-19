@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}DorkWatch{% endblock %} - Advanced Search Tool Web
+    </title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body class="antialiased">
+    <div id="app" class="flex flex-col min-h-screen">
+      <nav
+        class="bg-slate-800/70 backdrop-blur-md sticky top-0 z-50 border-b border-slate-700"
+      >
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0">
+              <a
+                href="{{ url_for('index') }}"
+                class="text-2xl font-bold text-white"
+              >
+                🔍 Dork<span class="text-cyan-400">Watch</span>
+              </a>
+            </div>
+
+            <div class="hidden md:flex md:items-center md:space-x-8">
+              <a
+                href="{{ url_for('index') }}"
+                id="nav-home"
+                class="nav-link text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out {% if active_page == 'home' %}active{% endif %}"
+                >Home</a
+              >
+              <a
+                href="{{ url_for('about') }}"
+                id="nav-about"
+                class="nav-link text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out {% if active_page == 'about' %}active{% endif %}"
+                >Tentang</a
+              >
+              <a
+                href="{{ url_for('contact') }}"
+                id="nav-contact"
+                class="nav-link text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out {% if active_page == 'contact' %}active{% endif %}"
+                >Kontak</a
+              >
+            </div>
+
+            <div class="md:hidden flex items-center">
+              <button
+                id="mobile-menu-button"
+                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-500"
+                aria-expanded="false"
+              >
+                <span class="sr-only">Buka menu utama</span>
+                <svg
+                  class="block h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+                <svg
+                  class="hidden h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden">
+          <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a
+              href="{{ url_for('index') }}"
+              class="nav-link-mobile text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium {% if active_page == 'home' %}bg-slate-700 text-white{% endif %}"
+              >Home</a
+            >
+            <a
+              href="{{ url_for('about') }}"
+              class="nav-link-mobile text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium {% if active_page == 'about' %}bg-slate-700 text-white{% endif %}"
+              >Tentang</a
+            >
+            <a
+              href="{{ url_for('contact') }}"
+              class="nav-link-mobile text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium {% if active_page == 'contact' %}bg-slate-700 text-white{% endif %}"
+              >Kontak</a
+            >
+          </div>
+        </div>
+      </nav>
+
+      <main
+        class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20"
+      >
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="bg-slate-800 border-t border-slate-700 mt-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="md:flex md:justify-between">
+            <div class="mb-6 md:mb-0">
+              <a
+                href="{{ url_for('index') }}"
+                class="text-2xl font-bold text-white"
+              >
+                Dork<span class="text-cyan-400">Watch</span>
+              </a>
+
+              <p class="mt-2 text-slate-400 max-w-md">
+                Membantu Peneliti Keamanan atau developer untuk mendeteksi
+                eksposur data sensitif di Google Docs & Drive menggunakan dork
+                query GHDB dengan metode Focused Crawling.
+              </p>
+
+              <p class="mt-4 text-sm text-slate-500">
+                &copy; 2025 DorkWatch. Semua Hak Cipta Dilindungi.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+              <div>
+                <h2
+                  class="mb-4 text-sm font-semibold text-white uppercase tracking-wider"
+                >
+                  DorkWatch
+                </h2>
+                <ul class="text-slate-400 space-y-3">
+                  <li>
+                    <a
+                      href="{{ url_for('about') }}"
+                      class="hover:text-cyan-400 transition"
+                      >Tentang Kami</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="{{ url_for('contact') }}"
+                      class="hover:text-cyan-400 transition"
+                      >Kontak</a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h2
+                  class="mb-4 text-sm font-semibold text-white uppercase tracking-wider"
+                >
+                  Developer
+                </h2>
+                <ul class="text-slate-400 space-y-3">
+                  <li>
+                    <a href="#" class="hover:text-cyan-400 transition"
+                      >Francesco Topol</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-cyan-400 transition"
+                      >Github Profile</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-cyan-400 transition"
+                      >Discord Profile</a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h2
+                  class="mb-4 text-sm font-semibold text-white uppercase tracking-wider"
+                >
+                  Legal
+                </h2>
+                <ul class="text-slate-400 space-y-3">
+                  <li>
+                    <a href="#" class="hover:text-cyan-400 transition"
+                      >Kebijakan Privasi</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-cyan-400 transition"
+                      >Syarat & Ketentuan</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

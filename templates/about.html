@@ -1,0 +1,46 @@
+{% extends "_layout.html" %} {% block content %}
+
+<section>
+  <h1 class="text-4xl font-extrabold text-white mb-6 text-center">
+    Tentang <i>Dork<span class="text-cyan-400">Watch</span></i>
+  </h1>
+  <div
+    class="max-w-4xl mx-auto bg-slate-800 p-8 md:p-12 rounded-2xl shadow-lg border border-slate-700"
+  >
+    <p class="text-lg text-slate-300 mb-6 text-justify">
+      DorkWatch adalah Advanced Search Tool yang dibuat untuk membantu peneliti
+      keamanan dan pengembang untuk mendeteksi eksposur data sensitif pada
+      Google Spreadsheet maupun Google Drive dengan dork query berdasarkan
+      Google Hacking Database (GHDB). Dibangun menggunakan metode Focused
+      Crawling, sistem ini secara spesifik menargetkan dan memverifikasi
+      integritas dokumen pada domain target.
+    </p>
+    <p class="text-lg text-slate-300 mb-6 text-justify">
+      Berbeda dengan tool pencarian biasa, DorkWatch melakukan validasi
+      bertingkat: memeriksa kode status HTTP (200/403/404), memindai konten
+      untuk keywords sensitif (seperti 'confidential', 'password'), dan
+      melakukan deduplikasi data berbasis ID file unik. Ini adalah solusi
+      end-to-end untuk memastikan tidak ada dokumen internal yang bocor ke ranah
+      publik tanpa sepengetahuan pemilik domain tersebut.
+    </p>
+
+    <div class="mt-12">
+      <h3 class="text-2xl font-bold text-white text-center mb-8">
+        Developer of <i>Dork<span class="text-cyan-400">Watch</span></i>
+      </h3>
+      <div class="text-center grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="text-center">
+          <img
+            class="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+            src="{{ url_for('static', filename='img/foto_profil.jpg') }}"
+            alt="Foto Profil Saya"
+          />
+          <h4 class="text-lg font-semibold text-white">Francesco Topol</h4>
+          <p class="text-cyan-400">Bug Hunter & Penetration Tester</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

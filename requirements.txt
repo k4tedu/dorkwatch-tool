@@ -1,0 +1,7 @@
+# requirements.txt
+Flask
+requests
+beautifulsoup4
+PyPDF2
+python-dotenv
+Flask-Mail

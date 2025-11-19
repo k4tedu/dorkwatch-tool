@@ -1,0 +1,13 @@
+# Abaikan file Environment (SANGAT PENTING)
+.env
+
+# Abaikan folder output/cache python
+__pycache__/
+*.pyc
+
+# Abaikan folder virtual environment (jika ada)
+.venv/
+venv/
+env/
+.idea/
+.vscode/
