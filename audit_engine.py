@@ -22,6 +22,79 @@ current_key_index = 0
 # tapi akan memecah jika ada 2 link bergabung di dalamnya.
 GOOGLE_LINK_PATTERN = re.compile(r"https://(?:docs|drive)\.google\.com/[a-zA-Z0-9\-\._~:/?#\[\]@!$&'()*+,;=%\s]+")
 
+# Dilanjutkan dengan fungsi extract_google_links pada Gamabar 4.7
+
+def extract_google_links(url):
+    """
+    Ekstraksi Canggih: Regex Toleran Spasi + Link Splitter (Pemisah Link Ganda).
+    """
+    try:                                        # 4. Focused Crawling (Metode Utama)
+        resp = requests.get(url, timeout=20)    # 4. Focused Crawling (Metode Utama)
+        resp.raise_for_status()                 # 4. Focused Crawling (Metode Utama)
+    except:
+        return []
+
+    links = set()
+    ctype = resp.headers.get("Content-Type", "").lower()
+
+    if "text/html" in ctype:            # 5. Ekstraksi Link
+        try:
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for a in soup.find_all("a", href=True):
+                href = a["href"]
+                if "docs.google.com" in href or "drive.google.com" in href:
+                    links.add(sanitize_google_url(href))
+        except:
+            pass
+
+    elif "application/pdf" in ctype:    # 5. Ekstraksi Link
+        try:
+            pdf = PdfReader(io.BytesIO(resp.content))
+            for page in pdf.pages:
+                # METODE 1: Metadata
+                if "/Annots" in page:
+                    try:
+                        for annot in page["/Annots"]:
+                            obj = annot.get_object()
+                            if "/A" in obj and "/URI" in obj["/A"]:
+                                uri = obj["/A"]["/URI"]
+                                if "google.com" in uri:
+                                    links.add(sanitize_google_url(uri))
+                    except Exception:
+                        pass
+
+                # METODE 2: Text Extraction dengan "Link Splitter"
+                text = page.extract_text() or ""
+                
+                # Regex menangkap string panjang (mungkin berisi 2 link: "Link1...Link2")
+                raw_matches = GOOGLE_LINK_PATTERN.findall(text)
+                
+                for raw_link in raw_matches:
+                    # --- LOGIKA SPLITTER ---
+                    # Kalo ada 'https://' muncul ulang di tengah string (indeks > 0),
+                    # berarti ini adalah 2 link yang tergabung. Harus dipisahkan.
+                    
+                    # Trik: Ganti "https://" dengan tanda pemisah unik, lalu split
+                    if raw_link.find("https://", 1) != -1:
+                        # Sisipkan pemisah sebelum https kedua, ketiga, dst
+                        split_candidates = raw_link.replace("https://", "|||https://").split("|||")
+                        candidates = [c for c in split_candidates if c.strip()]
+                    else:
+                        candidates = [raw_link]
+
+                    # Proses setiap pecahan link
+                    for cand in candidates:
+                        clean_link = sanitize_google_url(cand)
+                        # Validasi panjang minimal & domain
+                        if len(clean_link) > 25 and "google.com" in clean_link: 
+                            links.add(clean_link)
+                    
+        except Exception as e:
+            print(f"Error parsing PDF {url}: {e}")
+            pass
+
+    return list(links)
+
 def google_search(query, num=5):
     global current_key_index
     num_keys = len(API_KEYS_LIST)
@@ -77,77 +150,6 @@ def sanitize_google_url(url):
 
     return url
 
-def extract_google_links(url):
-    """
-    Ekstraksi Canggih: Regex Toleran Spasi + Link Splitter (Pemisah Link Ganda).
-    """
-    try:                                        # 4. Focused Crawling (Metode Utama)
-        resp = requests.get(url, timeout=20)    # 4. Focused Crawling (Metode Utama)
-        resp.raise_for_status()                 # 4. Focused Crawling (Metode Utama)
-    except:
-        return []
-
-    links = set()
-    ctype = resp.headers.get("Content-Type", "").lower()
-
-    if "text/html" in ctype:            # 5. Ekstraksi Link
-        try:
-            soup = BeautifulSoup(resp.text, "html.parser")
-            for a in soup.find_all("a", href=True):
-                href = a["href"]
-                if "docs.google.com" in href or "drive.google.com" in href:
-                    links.add(sanitize_google_url(href))
-        except:
-            pass
-
-    elif "application/pdf" in ctype:    # 5. Ekstraksi Link
-        try:
-            pdf = PdfReader(io.BytesIO(resp.content))
-            for page in pdf.pages:
-                # METODE 1: Metadata
-                if "/Annots" in page:
-                    try:
-                        for annot in page["/Annots"]:
-                            obj = annot.get_object()
-                            if "/A" in obj and "/URI" in obj["/A"]:
-                                uri = obj["/A"]["/URI"]
-                                if "google.com" in uri:
-                                    links.add(sanitize_google_url(uri))
-                    except Exception:
-                        pass
-
-                # METODE 2: Text Extraction dengan "Link Splitter"
-                text = page.extract_text() or ""
-                
-                # Regex menangkap string panjang (mungkin berisi 2 link: "Link1...Link2")
-                raw_matches = GOOGLE_LINK_PATTERN.findall(text)
-                
-                for raw_link in raw_matches:
-                    # --- LOGIKA SPLITTER BARU ---
-                    # Kalo ada 'https://' muncul ulang di tengah string (indeks > 0),
-                    # berarti ini adalah 2 link yang tergabung. Harus dipisahkan.
-                    
-                    # Trik: Ganti "https://" dengan tanda pemisah unik, lalu split
-                    if raw_link.find("https://", 1) != -1:
-                        # Sisipkan pemisah sebelum https kedua, ketiga, dst
-                        split_candidates = raw_link.replace("https://", "|||https://").split("|||")
-                        candidates = [c for c in split_candidates if c.strip()]
-                    else:
-                        candidates = [raw_link]
-
-                    # Proses setiap pecahan link
-                    for cand in candidates:
-                        clean_link = sanitize_google_url(cand)
-                        # Validasi panjang minimal & domain
-                        if len(clean_link) > 25 and "google.com" in clean_link: 
-                            links.add(clean_link)
-                    
-        except Exception as e:
-            print(f"Error parsing PDF {url}: {e}")
-            pass
-
-    return list(links)
-
 def check_public_access(url):
     try:
         resp = requests.get(url, timeout=10)
@@ -167,7 +169,21 @@ def check_public_access(url):
         return "Tidak bisa diakses (Error)"
 
 def detect_sde_risk(title, url, content_snippet=""):
-    keywords = ["username", "password", "email", "phone", "confidential", "internal", "employee", "private", "client", "credentials", "secret", "admin", "login"]
+    keywords = [
+        "username", 
+        "password", 
+        "email", 
+        "phone", 
+        "confidential", 
+        "internal", 
+        "employee", 
+        "private", 
+        "client", 
+        "credentials", 
+        "secret", 
+        "admin", 
+        "login"
+    ]
     keyword_risks = []
     access_risks = []
     combined = (title + " " + url + " " + content_snippet).lower()
@@ -257,7 +273,6 @@ def duster(data):
                 seen_ids.add(file_id)
                 unique_links.append((link, status, sde_flags))
             else:
-                # Simpan ke buffer string, bukan file
                 log_buffer.append(f"- Duplicate Removed: {link} (ID: {file_id})")
         
         if unique_links:
