@@ -101,16 +101,29 @@ def google_search(query, num=5):
     
     for i in range(num_keys):
         key_to_try = API_KEYS_LIST[current_key_index]
+        
+        # --- DEBUG PRINT ---
+        print(f"[*] Mencoba search dengan Key indeks {current_key_index}...")
+        
         url = "https://www.searchapi.io/api/v1/search"
         params = {"api_key": key_to_try, "engine": "google", "q": query, "num": num}
         
         try:
-            r = requests.get(url, params=params)        # 3. Pengambilan Hasil (Search API)
-            r.raise_for_status()                        # 3. Pengambilan Hasil (Search API)
-            return r.json().get("organic_results", [])  # 3. Pengambilan Hasil (Search API)
-        except requests.exceptions.RequestException:
+            r = requests.get(url, params=params)
+            
+            # --- DEBUG PRINT ERROR ---
+            if r.status_code != 200:
+                print(f"[!] ERROR API: {r.status_code} - {r.text}")
+            # ----------------------------------------------
+
+            r.raise_for_status() 
+            return r.json().get("organic_results", [])
+
+        except requests.exceptions.RequestException as e:
+            print(f"[!] Exception terjadi: {e}") # Print error Python
             current_key_index = (current_key_index + 1) % num_keys 
             
+    print("[!!!] SEMUA KEY GAGAL.") # Info jika semua key mati
     return []
 
 def sanitize_google_url(url):
